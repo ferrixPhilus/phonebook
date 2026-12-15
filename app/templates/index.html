@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <title>Phone Book</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<main class="container">
+  <h1>Phone Book</h1>
+
+  <form hx-post="/contacts"
+        hx-target="#contact-list"
+        hx-swap="beforeend"
+        hx-on::after-request="this.reset()">
+    <input name="name" placeholder="Name" required>
+    <input name="phone" placeholder="Phone" required>
+    <button>Add</button>
+  </form>
+
+  <table>
+    <thead><tr><th>Name</th><th>Phone</th><th></th></tr></thead>
+    <tbody id="contact-list">
+      {% for c in contacts %}
+        {% include "_row.html" %}
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<tr>
+  <td>{{ c.name }}</td>
+  <td>{{ c.phone }}</td>
+  <td>
+    <button class="secondary"
+            hx-delete="/contacts/{{ c.id }}"
+            hx-target="closest tr"
+            hx-swap="outerHTML"
+            hx-confirm="Delete this contact?">Delete</button>
+  </td>
+</tr>
